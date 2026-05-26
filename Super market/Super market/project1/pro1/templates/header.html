@@ -1,0 +1,22 @@
+<nav>
+  <a href="{% url 'home' %}" class="nav-logo">Oak<span> Olive</span></a>
+  <ul class="nav-links">
+    <li><a href="{% url 'home' %}#categories">Categories</a></li>
+    <li><a href="{% url 'home' %}#deals">Deals</a></li>
+    <li><a href="{% url 'home' %}#products">Products</a></li>
+    <li><a href="{% url 'search' %}">Search</a></li>
+  </ul>
+  <div class="nav-actions">
+    {% if is_logged_in %}
+      <span style="color:#b5e541;font-size:.85rem;margin-right:8px;">Hi, {{ user_display }}</span>
+      <a href="{% url 'wishlist' %}" class="btn-login">♥ Wishlist ({{ wishlist_count }})</a>
+      <a href="{% url 'my_cart' %}" class="btn-cart">🛒 Cart ({{ cart_count }})</a>
+      <a href="{% url 'order_list' %}" class="btn-login">Orders</a>
+      <a href="{% url 'logout' %}" class="btn-login">Logout</a>
+    {% else %}
+      <a href="{% url 'login' %}" class="btn-login">Login</a>
+      <a href="{% url 'account' %}" class="btn-login">Register</a>
+      <a href="{% url 'login' %}?next={% url 'my_cart' %}" class="btn-cart">🛒 Cart</a>
+    {% endif %}
+  </div>
+</nav>

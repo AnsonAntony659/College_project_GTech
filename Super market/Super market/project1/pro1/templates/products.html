@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products List</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        :root{
+            --green:#1a7a4a;
+            --green2:#25a362;
+            --lime:#b5e541;
+            --cream:#f8f5ee;
+            --dark:#121b10;
+            --mid:#3d4d38;
+            --white:#ffffff;
+            --shadow:0 8px 40px rgba(18,27,16,.14);
+        }
+
+        body{
+            font-family:'DM Sans', sans-serif;
+            background:var(--cream);
+            min-height:100vh;
+            padding:40px 20px;
+        }
+
+        .page-title{
+            text-align:center;
+            margin-bottom:35px;
+        }
+
+        .page-title h1{
+            font-family:'Playfair Display', serif;
+            font-size:2.5rem;
+            color:var(--green);
+            margin-bottom:10px;
+        }
+
+        .page-title p{
+            color:#666;
+            font-size:1rem;
+        }
+
+        .table-container{
+            width:95%;
+            max-width:1000px;
+            margin:auto;
+            background:var(--white);
+            padding:25px;
+            border-radius:24px;
+            box-shadow:var(--shadow);
+            overflow-x:auto;
+            animation:fadeUp .6s ease;
+        }
+
+        @keyframes fadeUp{
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:var(--green);
+            color:var(--white);
+            padding:16px;
+            text-align:center;
+            font-size:1rem;
+            font-weight:600;
+        }
+
+        th:first-child{
+            border-top-left-radius:14px;
+        }
+
+        th:last-child{
+            border-top-right-radius:14px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #e7ece5;
+            font-size:.95rem;
+            color:var(--mid);
+        }
+
+        tr:nth-child(even){
+            background:#fafcf8;
+        }
+
+        tr:hover{
+            background:#f1f8f3;
+            transition:.3s;
+        }
+
+        .price{
+            font-weight:700;
+            color:var(--green2);
+        }
+
+        @media(max-width:768px){
+
+            .page-title h1{
+                font-size:2rem;
+            }
+
+            .table-container{
+                padding:18px;
+            }
+
+            th,td{
+                padding:12px;
+                font-size:.85rem;
+            }
+            .btn{
+            display: block;
+            width: 150px;
+            margin: 20px auto;
+            text-align: center;
+            text-decoration: none;
+            background: green;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            }
+            .btn:hover
+            {
+                background: darkgreen;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="page-title">
+        <h1>Products List</h1>
+        <p>Manage and view all available supermarket products.</p>
+    </div>
+    <a href="/add-product/" class="btn">Add product</a>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>id</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+            </tr>
+
+            {% for p in products %}
+
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.name }}</td>
+                <td class="price">₹ {{ p.price }}</td>
+                <td>{{ p.quantity }}</td>
+            </tr>
+
+            <td>
+                <a href="/edit-product/{{p.id}}/">Edit</a>
+                <a href="/delete-product/{{p.id}}/" onclick="return confirm('Delete This Product')">Delete</a>
+            </td>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>

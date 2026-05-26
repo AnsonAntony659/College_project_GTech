@@ -1,0 +1,198 @@
+{% extends 'store/base_store.html' %}
+
+{% block title %}Track Order #{{ order.id }}{% endblock %}
+
+{% block extra_css %}
+<style>
+.tracking-card{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    border-radius:30px;
+    padding:50px;
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+}
+
+.track-header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.track-title{
+    color:#1a7a4a;
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.track-subtitle{
+    color:#666;
+    font-size:1.1rem;
+}
+
+.status-box{
+    background:linear-gradient(135deg,#1a7a4a,#25a362);
+    color:#fff;
+    text-align:center;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:40px;
+}
+
+.status-box span{
+    display:block;
+    font-size:.9rem;
+    opacity:.9;
+    margin-bottom:8px;
+}
+
+.status-box strong{
+    font-size:1.5rem;
+}
+
+.timeline{
+    position:relative;
+    margin-top:30px;
+}
+
+.timeline::before{
+    content:'';
+    position:absolute;
+    left:22px;
+    top:0;
+    width:4px;
+    height:100%;
+    background:#dfeee5;
+}
+
+.timeline-step{
+    position:relative;
+    margin-bottom:25px;
+    padding:20px 20px 20px 70px;
+    background:#f9fbf8;
+    border-radius:18px;
+    transition:.3s;
+}
+
+.timeline-step::before{
+    content:'';
+    position:absolute;
+    left:12px;
+    top:24px;
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:#cfcfcf;
+    border:4px solid white;
+    z-index:2;
+}
+
+.timeline-step.active{
+    background:#eafaf1;
+    border-left:5px solid #25a362;
+}
+
+.timeline-step.active::before{
+    background:#25a362;
+}
+
+.step-title{
+    font-size:1.1rem;
+    font-weight:700;
+}
+
+.step-desc{
+    color:#777;
+    font-size:.9rem;
+    margin-top:4px;
+}
+
+.invoice-btn{
+    display:block;
+    width:max-content;
+    margin:40px auto 0;
+    padding:15px 35px;
+    background:#25a362;
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.invoice-btn:hover{
+    background:#1a7a4a;
+    transform:translateY(-3px);
+}
+
+@media(max-width:768px){
+
+    .tracking-card{
+        padding:25px;
+    }
+
+    .track-title{
+        font-size:2rem;
+    }
+
+    .timeline-step{
+        padding:15px 15px 15px 60px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="tracking-card">
+
+    <div class="track-header">
+        <h1 class="track-title">📦 Order Tracking</h1>
+        <p class="track-subtitle">Order #{{ order.id }}</p>
+    </div>
+
+    <div class="status-box">
+        <span>CURRENT STATUS</span>
+        <strong>{{ order.get_status_display }}</strong>
+    </div>
+
+    <div class="timeline">
+
+        {% for step in status_steps %}
+        <div class="timeline-step {% if forloop.counter0 <= current_index %}active{% endif %}">
+
+            <div class="step-title">
+
+                {% if step == 'placed' %}
+                    🛒 Order Placed
+                {% elif step == 'processing' %}
+                    ⚙️ Processing
+                {% elif step == 'packed' %}
+                    📦 Packed
+                {% elif step == 'out_for_delivery' %}
+                    🚚 Out For Delivery
+                {% elif step == 'delivered' %}
+                    ✅ Delivered
+                {% endif %}
+
+            </div>
+
+            <div class="step-desc">
+                {% if forloop.counter0 <= current_index %}
+                    Completed Successfully
+                {% else %}
+                    Waiting...
+                {% endif %}
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <a href="{% url 'download_invoice' order.id %}" class="invoice-btn">
+        📄 Download Invoice
+    </a>
+
+</div>
+
+{% endblock %}

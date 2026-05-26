@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oak & Olive Supermarket</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+    
+}
+
+body{
+    margin:0;
+    padding:0;
+}
+
+.hero{
+    width:100%;
+    height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.45),
+        rgba(0,0,0,0.45)
+    ),
+    url('https://png.pngtree.com/thumb_back/fh260/background/20240327/pngtree-supermarket-aisle-with-empty-shopping-cart-at-grocery-store-retail-business-image_15646095.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.content{
+    color:white;
+}
+
+.content h2{
+    font-size:32px;
+    font-weight:500;
+    margin-bottom:10px;
+}
+
+.content h1{
+    font-size:60px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.content p{
+    font-size:22px;
+    margin-bottom:35px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 40px;
+    background:#28a745;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#218838;
+}
+
+
+.content h1{
+    color:#00ff66;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="content">
+        <h2>Welcome to</h2>
+
+        <h1>Oak & Olive Supermarket</h1>
+
+        <p>Your one-stop shop for all your daily needs</p>
+
+        <a href="{% url 'home' %}" class="btn">SHOP NOW</a>
+    </div>
+</div>
+
+</body>
+</html>

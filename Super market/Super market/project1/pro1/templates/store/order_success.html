@@ -1,0 +1,159 @@
+{% extends 'store/base_store.html' %}
+{% block title %}Order Confirmed{% endblock %}
+
+{% block extra_css %}
+<style>
+.success-card{
+    max-width:800px;
+    margin:auto;
+    background:#fff;
+    border-radius:25px;
+    padding:50px 40px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+}
+
+.success-icon{
+    width:100px;
+    height:100px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#1a7a4a,#25a362);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:3rem;
+    color:white;
+}
+
+.success-title{
+    font-size:2.8rem;
+    color:#1a7a4a;
+    margin-bottom:15px;
+}
+
+.success-text{
+    font-size:1.1rem;
+    color:#666;
+    margin-bottom:12px;
+}
+
+.order-box{
+    background:#f8f9fa;
+    border-radius:18px;
+    padding:25px;
+    margin:30px 0;
+}
+
+.order-id{
+    font-size:1.3rem;
+    font-weight:700;
+    color:#1a7a4a;
+    margin-bottom:10px;
+}
+
+.order-total{
+    font-size:2rem;
+    font-weight:700;
+    color:#25a362;
+}
+
+.button-group{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.download-btn,
+.track-btn{
+    padding:14px 28px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:700;
+    transition:.3s;
+}
+
+.download-btn{
+    background:#25a362;
+    color:white;
+}
+
+.download-btn:hover{
+    background:#1a7a4a;
+    transform:translateY(-3px);
+}
+
+.track-btn{
+    background:white;
+    color:#25a362;
+    border:2px solid #25a362;
+}
+
+.track-btn:hover{
+    background:#25a362;
+    color:white;
+    transform:translateY(-3px);
+}
+
+@media(max-width:768px){
+    .success-card{
+        padding:30px 20px;
+    }
+
+    .success-title{
+        font-size:2rem;
+    }
+
+    .button-group{
+        flex-direction:column;
+    }
+
+    .download-btn,
+    .track-btn{
+        width:100%;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="success-card">
+
+    <div class="success-icon">
+        ✓
+    </div>
+
+    <h1 class="success-title">Payment Successful!</h1>
+
+    <p class="success-text">
+        Thank you for shopping with Oak & Olive.
+    </p>
+
+    <p class="success-text">
+        Your order has been placed successfully.
+    </p>
+
+    <div class="order-box">
+        <div class="order-id">
+            Order #{{ order.id }}
+        </div>
+
+        <div class="order-total">
+            ₹{{ order.total_amount }}
+        </div>
+    </div>
+
+    <div class="button-group">
+        <a href="{% url 'download_invoice' order.id %}" class="download-btn">
+            Download Invoice
+        </a>
+
+        <a href="{% url 'order_track' order.id %}" class="track-btn">
+            Track Order
+        </a>
+    </div>
+
+</div>
+{% endblock %}

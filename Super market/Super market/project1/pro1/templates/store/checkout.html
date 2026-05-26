@@ -1,0 +1,193 @@
+{% extends 'store/base_store.html' %}
+
+{% block title %}Checkout - Oak & Olive{% endblock %}
+
+{% block extra_css %}
+<style>
+
+.checkout-card{
+    max-width:850px;
+    margin:auto;
+}
+
+.checkout-header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.checkout-header h1{
+    color:#1a7a4a;
+    margin-bottom:10px;
+}
+
+.checkout-header p{
+    color:#666;
+    font-size:1.05rem;
+}
+
+.total-box{
+    background:linear-gradient(135deg,#1a7a4a,#25a362);
+    color:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    margin-bottom:30px;
+    box-shadow:0 12px 25px rgba(0,0,0,.15);
+}
+
+.total-box h2{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.total-box p{
+    font-size:1rem;
+    opacity:.95;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group.full{
+    grid-column:1 / -1;
+}
+
+label{
+    color:#1a7a4a;
+    font-weight:600;
+    margin-bottom:8px;
+    display:block;
+}
+
+input,
+select{
+    width:100%;
+    padding:14px;
+    border:1.5px solid #dce5d9;
+    border-radius:12px;
+    font-size:15px;
+    transition:.3s;
+    background:white;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#25a362;
+    box-shadow:0 0 0 4px rgba(37,163,98,.15);
+}
+
+.checkout-btn{
+    width:100%;
+    margin-top:15px;
+    padding:16px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#25a362,#1a7a4a);
+    color:white;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.checkout-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(37,163,98,.25);
+}
+
+.secure-box{
+    margin-top:25px;
+    background:#f5faf5;
+    border-left:5px solid #25a362;
+    padding:15px;
+    border-radius:10px;
+    color:#555;
+}
+
+@media(max-width:768px){
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .checkout-header h1{
+        font-size:2rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="card checkout-card">
+
+    <div class="checkout-header">
+        <h1>Checkout</h1>
+        <p>Complete your delivery details and confirm your order.</p>
+    </div>
+
+    <div class="total-box">
+        <h2>₹{{ cart_total }}</h2>
+        <p>Order Total + ₹40 Delivery Charge</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Location Label</label>
+                <input type="text" name="label" value="Home" required>
+            </div>
+
+            <div class="form-group">
+                <label>Pincode</label>
+                <input type="text" name="pincode" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Address</label>
+                <input type="text" name="address_line" placeholder="Street Address" required>
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <input type="text" name="city" required>
+            </div>
+
+            <div class="form-group">
+                <label>Delivery Time Slot</label>
+                <select name="delivery_slot" required>
+                    <option value="">Select Delivery Slot</option>
+                    {% for slot in delivery_slots %}
+                    <option value="{{ slot.id }}">
+                        {{ slot.date }} | {{ slot.start_time }} - {{ slot.end_time }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="checkout-btn">
+            Continue to Payment
+        </button>
+
+        <div class="secure-box">
+            🔒 Your delivery information is securely stored and used only for order fulfillment.
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

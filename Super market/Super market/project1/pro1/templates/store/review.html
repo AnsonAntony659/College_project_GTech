@@ -1,0 +1,177 @@
+{% extends 'store/base_store.html' %}
+{% block title %}Review Order - Oak & Olive{% endblock %}
+
+{% block extra_css %}
+<style>
+.review-card{
+    max-width:850px;
+    margin:auto;
+    background:#fff;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+}
+
+.review-header{
+    background:linear-gradient(135deg,#1a7a4a,#25a362);
+    color:white;
+    text-align:center;
+    padding:45px;
+}
+
+.review-header h1{
+    color:white;
+    margin-bottom:10px;
+    font-size:2.8rem;
+}
+
+.review-header p{
+    opacity:.9;
+    font-size:1.05rem;
+}
+
+.review-body{
+    padding:40px;
+}
+
+.form-group{
+    margin-bottom:22px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:700;
+    color:#1a7a4a;
+}
+
+.form-group select,
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:14px;
+    border:2px solid #e5ece6;
+    border-radius:14px;
+    font-size:1rem;
+    transition:.3s;
+}
+
+.form-group select:focus,
+.form-group input:focus,
+.form-group textarea:focus{
+    outline:none;
+    border-color:#25a362;
+}
+
+.rating-box{
+    background:#f8fbf8;
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.rating-box h3{
+    color:#1a7a4a;
+    margin-bottom:10px;
+}
+
+.stars{
+    font-size:1.8rem;
+    color:#f4b400;
+}
+
+.submit-btn{
+    width:100%;
+    border:none;
+    padding:16px;
+    background:linear-gradient(135deg,#25a362,#1a7a4a);
+    color:white;
+    border-radius:50px;
+    font-size:1.1rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-3px);
+}
+
+.review-note{
+    text-align:center;
+    margin-top:20px;
+    color:#666;
+    font-size:.95rem;
+}
+
+@media(max-width:768px){
+
+    .review-header{
+        padding:30px 20px;
+    }
+
+    .review-header h1{
+        font-size:2rem;
+    }
+
+    .review-body{
+        padding:25px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="review-card">
+
+    <div class="review-header">
+        <h1>⭐ Rate Your Order</h1>
+        <p>Share your experience with Oak & Olive products</p>
+    </div>
+
+    <div class="review-body">
+
+        <div class="rating-box">
+            <h3>Your Feedback Matters</h3>
+            <div class="stars">★★★★★</div>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Select Product</label>
+                <select name="fruit" required>
+                    {% for f in order_fruits %}
+                    <option value="{{ f.id }}">{{ f.title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Rating (1 - 5)</label>
+                <input type="number" name="rating" min="1" max="5" placeholder="Enter rating" required>
+            </div>
+
+            <div class="form-group">
+                <label>Your Review</label>
+                <textarea name="review_text" rows="5" placeholder="Tell us about product quality, freshness, delivery experience and more..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Review
+            </button>
+
+        </form>
+
+        <div class="review-note">
+            Thank you for helping us improve your shopping experience at Oak & Olive.
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

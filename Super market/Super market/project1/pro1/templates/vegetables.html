@@ -1,0 +1,174 @@
+<!-- {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vegetables</title>
+    <style>
+     
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f8f4;
+}
+
+/* Header */
+header {
+    background-color: #28a745;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header .btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: white;
+    color: #28a745;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+header .btn:hover {
+    background-color: #f1f1f1;
+}
+
+
+.container {
+    width: 90%;
+    margin: 30px auto;
+}
+
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    width: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    padding-bottom: 15px;
+    
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border: 4px solid #28a745; /* Green Border */
+    border-radius: 10px;
+}
+
+.card h3 {
+    margin: 15px 0 10px;
+    color: #333;
+}
+
+.card p {
+    font-size: 20px;
+    color: #28a745;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Button */
+.card button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.card button:hover {
+    background-color: #218838;
+}
+    </style>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <header>
+        <h1>Vegetables</h1>
+     <a href="{% url 'go_to_cart' %}" class="btn">Go To Cart</a>
+
+    </header>
+    <div class="container">
+        <div class="card-container">
+            <div class="card">
+                <img src="{% static 'images/tomato.jpg' %}">
+               
+                <h3>Tomato</h3>
+                <p>$40</p>
+                <button onclick="addTocart('Tomato',40)">Add To Cart</button>
+            </div>
+            <div class="card">
+                <img src="{% static 'images/carrot.jpg' %}">
+                <h3>Carrot</h3>
+            <p>$60</p>
+            <button onclick="addTocart('Carrot',60)">Add To Cart</button>
+
+            </div>
+             <div class="card">
+                <img src="{% static 'images/caps.jpg' %}">
+                <h3>Capsicum</h3>
+            <p>$80</p>
+            <button onclick="addTocart('Capsicum',80)">Add To Cart</button>
+            
+            </div>
+             <div class="card">
+                <img src="{% static 'images/beetroot.jpg' %}">
+                <h3>BeetRoot</h3>
+            <p>$30</p>
+            <button onclick="addTocart('BeetRoot',30)">Add To Cart</button>
+            </div>
+             <div class="card">
+                <img src="{% static 'images/pumpkin.jpg' %}">
+                <h3>Pumpkin</h3>
+            <p>$50</p>
+            <button onclick="addTocart('Pumpkin',50)">Add To Cart</button>
+            
+            </div>
+             <div class="card">
+                <img src="{% static 'images/brocolli.jpg' %}">
+                <h3>Brocolli</h3>
+            <p>$180</p>
+            <button onclick="addTocart('Brocolli',180)">Add To Cart</button>
+            
+            </div>
+             <div class="card">
+                <img src="{% static 'images/onion.jpg' %}">
+                <h3>Onion</h3>
+            <p>$20</p>
+            <button onclick="addTocart('Onion',20)">Add To Cart</button>
+            
+            </div>
+             <div class="card">
+                <img src="{% static 'images/garlic.jpg' %}">
+                <h3>Garlic</h3>
+            <p>$120</p>
+            <button onclick="addTocart('Garlic',120)">Add To Cart</button>
+            
+            </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> -->

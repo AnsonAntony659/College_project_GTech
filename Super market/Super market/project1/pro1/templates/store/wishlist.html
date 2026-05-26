@@ -1,0 +1,231 @@
+{% extends 'store/base_store.html' %}
+{% block title %}Wishlist - OakOlive{% endblock %}
+
+{% block extra_css %}
+<style>
+.wishlist-container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.wishlist-header{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.wishlist-header h1{
+    font-size:2.8rem;
+    color:#1a7a4a;
+    margin-bottom:10px;
+}
+
+.wishlist-header p{
+    color:#666;
+    font-size:1.05rem;
+}
+
+.wishlist-card{
+    background:#fff;
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+}
+
+.wishlist-table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+.wishlist-table thead{
+    background:linear-gradient(135deg,#1a7a4a,#25a362);
+    color:#fff;
+}
+
+.wishlist-table th{
+    padding:18px;
+    text-align:left;
+    font-size:1rem;
+}
+
+.wishlist-table td{
+    padding:18px;
+    border-bottom:1px solid #eee;
+    vertical-align:middle;
+}
+
+.wishlist-table tr:hover{
+    background:#f8fff9;
+}
+
+.product-name{
+    font-weight:700;
+    color:#1a7a4a;
+}
+
+.price{
+    font-size:1.2rem;
+    font-weight:700;
+    color:#25a362;
+}
+
+.action-buttons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.cart-btn{
+    background:#25a362;
+    color:white;
+    padding:10px 18px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.cart-btn:hover{
+    background:#1a7a4a;
+    transform:translateY(-2px);
+}
+
+.remove-btn{
+    background:#fff;
+    color:#e53935;
+    border:2px solid #e53935;
+    padding:10px 18px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.remove-btn:hover{
+    background:#e53935;
+    color:#fff;
+}
+
+.empty-box{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.empty-box h2{
+    color:#1a7a4a;
+    margin-bottom:10px;
+}
+
+.empty-box p{
+    color:#777;
+    margin-bottom:25px;
+}
+
+.shop-btn{
+    display:inline-block;
+    padding:14px 30px;
+    background:#25a362;
+    color:#fff;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.shop-btn:hover{
+    background:#1a7a4a;
+    transform:translateY(-3px);
+}
+
+@media(max-width:768px){
+
+    .wishlist-card{
+        padding:20px;
+    }
+
+    .wishlist-table{
+        display:block;
+        overflow-x:auto;
+    }
+
+    .wishlist-header h1{
+        font-size:2rem;
+    }
+
+    .action-buttons{
+        flex-direction:column;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="wishlist-container">
+
+    <div class="wishlist-header">
+        <h1>❤️ My Wishlist</h1>
+        <p>Your saved favourite products from Oak & Olive</p>
+    </div>
+
+    <div class="wishlist-card">
+
+        {% if items %}
+
+        <table class="wishlist-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>
+                        <div class="product-name">
+                            {{ item.fruit.title }}
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="price">
+                            ₹{{ item.fruit.price }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{% url 'wishlist_move_to_cart' item.fruit.id %}" class="cart-btn">
+                                🛒 Move to Cart
+                            </a>
+
+                            <a href="{% url 'wishlist_remove' item.fruit.id %}" class="remove-btn">
+                                Remove
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <div class="empty-box">
+            <h2>Your Wishlist is Empty</h2>
+            <p>Save products you love and purchase them later.</p>
+
+            <a href="{% url 'fruits' %}" class="shop-btn">
+                Browse Products
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

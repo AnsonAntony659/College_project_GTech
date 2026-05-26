@@ -1,0 +1,488 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ page_title }} - Oak & Olive</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--green:#1a7a4a;
+--green2:#25a362;
+--lime:#b5e541;
+--cream:#f8f5ee;
+--dark:#121b10;
+--white:#ffffff;
+--shadow:0 10px 35px rgba(0,0,0,.12);
+}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:var(--cream);
+color:var(--dark);
+overflow-x:hidden;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:sticky;
+top:0;
+z-index:999;
+height:75px;
+background:rgba(18,27,16,.95);
+backdrop-filter:blur(15px);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 5%;
+}
+
+.logo{
+font-family:'Playfair Display',serif;
+font-size:1.8rem;
+color:var(--lime);
+text-decoration:none;
+font-weight:900;
+}
+
+.logo span{
+color:#fff;
+}
+
+.nav-links{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.nav-btn{
+text-decoration:none;
+padding:10px 18px;
+border-radius:50px;
+font-size:.9rem;
+font-weight:600;
+transition:.3s;
+}
+
+.btn-light{
+background:#fff;
+color:var(--green);
+}
+
+.btn-light:hover{
+transform:translateY(-2px);
+}
+
+.btn-green{
+background:var(--lime);
+color:var(--dark);
+}
+
+.btn-green:hover{
+transform:translateY(-2px);
+}
+
+/* HERO */
+
+.hero{
+min-height:45vh;
+background:
+linear-gradient(rgba(18,27,16,.75),rgba(18,27,16,.75)),
+url('https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=1400&q=80');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:40px;
+}
+
+.hero-content h1{
+font-family:'Playfair Display',serif;
+font-size:4rem;
+color:white;
+margin-bottom:15px;
+}
+
+.hero-content p{
+color:#d8e6d1;
+font-size:1.05rem;
+max-width:700px;
+margin:auto;
+line-height:1.7;
+}
+
+.hero-badge{
+display:inline-block;
+padding:8px 18px;
+border-radius:50px;
+background:rgba(181,229,65,.2);
+color:var(--lime);
+margin-bottom:20px;
+font-weight:600;
+}
+
+/* SECTION TITLE */
+
+.section-title{
+text-align:center;
+padding:70px 20px 30px;
+}
+
+.section-title h2{
+font-family:'Playfair Display',serif;
+font-size:2.8rem;
+color:var(--green);
+}
+
+.section-title p{
+margin-top:10px;
+color:#666;
+}
+
+/* PRODUCTS */
+
+.card-container{
+width:92%;
+max-width:1400px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+gap:30px;
+padding-bottom:80px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:var(--shadow);
+transition:.35s;
+position:relative;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.image-wrap{
+height:240px;
+overflow:hidden;
+background:#fff;
+}
+
+.card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.4s;
+}
+
+.card:hover img{
+transform:scale(1.08);
+}
+
+.no-img{
+height:240px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:5rem;
+background:#eef8ef;
+}
+
+.card-content{
+padding:22px;
+text-align:center;
+}
+
+.card-content h3{
+font-size:1.1rem;
+margin-bottom:10px;
+}
+
+.price{
+font-size:1.5rem;
+font-weight:700;
+color:var(--green);
+margin-bottom:15px;
+}
+
+.actions{
+display:flex;
+gap:10px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.btn{
+text-decoration:none;
+padding:10px 18px;
+border-radius:50px;
+font-size:.88rem;
+font-weight:600;
+transition:.3s;
+}
+
+.view-btn{
+background:#edf8ef;
+color:var(--green);
+}
+
+.cart-btn{
+background:var(--green);
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+}
+
+.badge{
+position:absolute;
+top:15px;
+left:15px;
+background:var(--lime);
+color:#111;
+font-weight:700;
+padding:6px 12px;
+border-radius:20px;
+font-size:.75rem;
+}
+
+.empty{
+grid-column:1/-1;
+text-align:center;
+font-size:1.1rem;
+padding:60px;
+}
+
+/* FOOTER */
+
+footer{
+background:var(--dark);
+padding:70px 8%;
+color:white;
+margin-top:50px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:40px;
+}
+
+.footer-logo{
+font-family:'Playfair Display',serif;
+font-size:2rem;
+color:var(--lime);
+margin-bottom:15px;
+}
+
+.footer-text{
+color:#c7c7c7;
+line-height:1.8;
+max-width:400px;
+}
+
+.footer-title{
+margin-bottom:15px;
+font-size:1rem;
+}
+
+.footer-links{
+list-style:none;
+}
+
+.footer-links li{
+margin-bottom:10px;
+}
+
+.footer-links a{
+color:#c7c7c7;
+text-decoration:none;
+}
+
+.footer-links a:hover{
+color:var(--lime);
+}
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,.1);
+margin-top:40px;
+padding-top:20px;
+text-align:center;
+color:#999;
+}
+
+@media(max-width:768px){
+
+.hero-content h1{
+font-size:2.6rem;
+}
+
+.navbar{
+flex-direction:column;
+height:auto;
+padding:15px;
+gap:15px;
+}
+
+.footer-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<a href="{% url 'home' %}" class="logo">
+Oak <span>& Olive</span>
+</a>
+
+
+<div class="nav-links">
+
+<a href="{% url 'home' %}" class="nav-btn btn-light">Home</a>
+
+{% if is_logged_in %}
+<a href="{% url 'my_cart' %}" class="nav-btn btn-green">
+Cart ({{ cart_count }})
+</a>
+
+<a href="{% url 'wishlist' %}" class="nav-btn btn-light">
+Wishlist
+</a>
+{% else %}
+<a href="{% url 'login' %}" class="nav-btn btn-green">
+Login
+</a>
+{% endif %}
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="hero-badge">
+Fresh • Organic • Premium Quality
+</div>
+
+<h1>{{ page_title }}</h1>
+
+<p>
+Explore handpicked fresh fruits from Oak & Olive.
+Quality you can trust, freshness you can taste.
+</p>
+
+</div>
+
+</section>
+
+<div class="section-title">
+<h2>Fresh Collection</h2>
+<p>Farm fresh products delivered with care</p>
+</div>
+
+<div class="card-container">
+
+{% for f in fruits %}
+
+<div class="card">
+
+<div class="badge">Fresh</div>
+
+<div class="image-wrap">
+
+{% if f.image %}
+<img src="{{ f.image.url }}" alt="{{ f.title }}">
+{% else %}
+<div class="no-img">🍎</div>
+{% endif %}
+
+</div>
+
+<div class="card-content">
+
+<h3>{{ f.title }}</h3>
+
+<div class="price">
+₹{{ f.price }}
+</div>
+
+<div class="actions">
+
+<a href="{% url 'product_detail' f.id %}" class="btn view-btn">
+View Details
+</a>
+
+{% if is_logged_in %}
+<a href="{% url 'add_to_cart' f.id %}" class="btn cart-btn">
+Add To Cart
+</a>
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<p class="empty">
+No products available yet.
+</p>
+
+{% endfor %}
+
+</div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-box">
+                <h3>Oak & Olive</h3>
+                <p>Your trusted neighborhood supermarket offering fresh products, quality groceries, and exceptional customer service every day.</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Customer Care</h3>
+                <p>Email: support@oakolive.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Open: 8:00 AM - 10:00 PM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Oak & Olive Supermarket. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+{% extends 'store/base_store.html' %}
+{% block title %}Payment - Oak & Olive{% endblock %}
+
+{% block extra_css %}
+<style>
+.payment-card{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+}
+
+.payment-header{
+    background:linear-gradient(135deg,#1a7a4a,#25a362);
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+.payment-header h1{
+    margin:0;
+    font-size:2.8rem;
+    color:white;
+}
+
+.payment-header p{
+    margin-top:10px;
+    opacity:.9;
+}
+
+.payment-body{
+    padding:40px;
+}
+
+.order-summary{
+    background:#f8fbf8;
+    border:2px solid #e4efe6;
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:30px;
+}
+
+.summary-title{
+    color:#1a7a4a;
+    font-size:1.4rem;
+    margin-bottom:15px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:12px;
+    color:#555;
+}
+
+.total-row{
+    border-top:2px solid #ddd;
+    margin-top:15px;
+    padding-top:15px;
+    font-size:1.4rem;
+    font-weight:700;
+    color:#1a7a4a;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group.full{
+    grid-column:1 / -1;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#1a7a4a;
+}
+
+.form-group input{
+    width:100%;
+    padding:14px;
+    border:2px solid #e4efe6;
+    border-radius:12px;
+    font-size:1rem;
+    transition:.3s;
+}
+
+.form-group input:focus{
+    outline:none;
+    border-color:#25a362;
+}
+
+.pay-btn{
+    width:100%;
+    border:none;
+    padding:16px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#25a362,#1a7a4a);
+    color:white;
+    font-size:1.1rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+    margin-top:15px;
+}
+
+.pay-btn:hover{
+    transform:translateY(-3px);
+}
+
+.security-note{
+    text-align:center;
+    margin-top:20px;
+    color:#666;
+    font-size:.95rem;
+    background:#f8fbf8;
+    padding:15px;
+    border-radius:12px;
+}
+
+@media(max-width:768px){
+
+    .payment-body{
+        padding:25px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .payment-header h1{
+        font-size:2rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="payment-card">
+
+    <div class="payment-header">
+        <h1>💳 Secure Payment</h1>
+        <p>Complete your Oak & Olive order securely</p>
+    </div>
+
+    <div class="payment-body">
+
+        <div class="order-summary">
+
+            <h3 class="summary-title">Order Summary</h3>
+
+            <div class="summary-row">
+                <span>Delivery Address</span>
+                <span>{{ location.city }}</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery Slot</span>
+                <span>{{ slot.date }}</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Products Total</span>
+                <span>₹{{ cart_total }}</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery Charge</span>
+                <span>₹40</span>
+            </div>
+
+            <div class="summary-row total-row">
+                <span>Total Amount</span>
+                <span>₹{{ cart_total|add:40 }}</span>
+            </div>
+
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Card Holder Name</label>
+                    <input type="text" name="card_holder" placeholder="Enter card holder name" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Card Number</label>
+                    <input type="text" name="card_number" placeholder="1234 5678 9012 4242" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Expiry Date</label>
+                    <input type="text" name="expiry" placeholder="MM/YY" required>
+                </div>
+
+                <div class="form-group">
+                    <label>CVV</label>
+                    <input type="password" name="cvv" placeholder="***" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="pay-btn">
+                🔒 Pay Securely
+            </button>
+
+        </form>
+
+        <div class="security-note">
+            🔐 Secure Mock Payment Gateway<br>
+            Use a card number ending with <strong>4242</strong> for successful payment.
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

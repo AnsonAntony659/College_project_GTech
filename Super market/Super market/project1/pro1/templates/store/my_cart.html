@@ -1,0 +1,248 @@
+{% extends 'store/base_store.html' %}
+
+{% block title %}My Cart - OakOlive{% endblock %}
+
+{% block extra_css %}
+<style>
+.cart-card{
+    background:#fff;
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    border:1px solid rgba(26,122,74,0.08);
+}
+
+.cart-title{
+    font-size:2.5rem;
+    color:#1a7a4a;
+    margin-bottom:10px;
+    text-align:center;
+}
+
+.cart-subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.cart-table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+.cart-table th{
+    background:linear-gradient(135deg,#1a7a4a,#25a362);
+    color:white;
+    padding:18px;
+    font-size:15px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.cart-table td{
+    padding:18px;
+    border-bottom:1px solid #e9ecef;
+    vertical-align:middle;
+}
+
+.cart-table tr:hover{
+    background:#f8fff9;
+}
+
+.qty-form{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.qty-input{
+    width:80px !important;
+    margin:0 !important;
+    text-align:center;
+    border-radius:10px;
+}
+
+.update-btn{
+    background:#25a362;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.update-btn:hover{
+    background:#1a7a4a;
+}
+
+.remove-btn{
+    background:#fff;
+    color:#dc3545;
+    border:2px solid #dc3545;
+    padding:10px 16px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.remove-btn:hover{
+    background:#dc3545;
+    color:white;
+}
+
+.cart-total-box{
+    margin-top:30px;
+    background:linear-gradient(135deg,#1a7a4a,#25a362);
+    color:white;
+    padding:25px;
+    border-radius:18px;
+    text-align:center;
+}
+
+.total-price{
+    font-size:2rem;
+    font-weight:700;
+    margin-top:10px;
+}
+
+.checkout-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 35px;
+    background:#b5e541;
+    color:#121b10;
+    font-weight:700;
+    text-decoration:none;
+    border-radius:50px;
+    transition:.3s;
+}
+
+.checkout-btn:hover{
+    transform:translateY(-3px);
+}
+
+.empty-cart{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.empty-cart h2{
+    color:#1a7a4a;
+    margin-bottom:15px;
+}
+
+.shop-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 30px;
+    background:#25a362;
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:600;
+}
+
+.shop-btn:hover{
+    background:#1a7a4a;
+}
+
+@media(max-width:768px){
+    .cart-table{
+        display:block;
+        overflow-x:auto;
+    }
+
+    .cart-title{
+        font-size:2rem;
+    }
+
+    .qty-form{
+        flex-direction:column;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="cart-card">
+
+    <h1 class="cart-title">🛒 Shopping Cart</h1>
+    <p class="cart-subtitle">Review your items before checkout</p>
+
+    {% if cart_items %}
+
+    <table class="cart-table">
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for item in cart_items %}
+        <tr>
+            <td><strong>{{ item.title }}</strong></td>
+
+            <td>₹{{ item.price }}</td>
+
+            <td>
+                <form method="post" action="{% url 'update_cart' item.id %}" class="qty-form">
+                    {% csrf_token %}
+                    <input
+                        type="number"
+                        name="quantity"
+                        value="{{ item.quantity }}"
+                        min="1"
+                        max="{{ item.stock }}"
+                        class="qty-input">
+
+                    <button type="submit" class="update-btn">
+                        Update
+                    </button>
+                </form>
+            </td>
+
+            <td><strong>₹{{ item.line_total }}</strong></td>
+
+            <td>
+                <form method="post" action="{% url 'remove_cart_item' item.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="remove-btn">
+                        Remove
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="cart-total-box">
+        <h2>Order Summary</h2>
+        <div class="total-price">
+            ₹{{ cart_total }}
+        </div>
+
+        <a href="{% url 'checkout' %}" class="checkout-btn">
+            Proceed to Checkout →
+        </a>
+    </div>
+
+    {% else %}
+
+    <div class="empty-cart">
+        <h2>Your Cart is Empty</h2>
+        <p>Add some products and come back here.</p>
+
+        <a href="{% url 'fruits' %}" class="shop-btn">
+            Continue Shopping
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+{% endblock %}

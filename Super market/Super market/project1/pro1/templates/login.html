@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OakOlive Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'DM Sans',sans-serif;
+        }
+
+        :root{
+            --green:#1a7a4a;
+            --green2:#25a362;
+            --lime:#b5e541;
+            --dark:#121b10;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:
+            radial-gradient(circle at top right, rgba(37,163,98,.25), transparent 30%),
+            linear-gradient(135deg,#0d4a2c 0%, #121b10 100%);
+            overflow:hidden;
+        }
+
+        section{
+            width:380px;
+            background:rgba(255,255,255,.08);
+            backdrop-filter:blur(20px);
+            border-radius:24px;
+            padding:40px 30px;
+            border:1px solid rgba(255,255,255,.1);
+            box-shadow:0 8px 40px rgba(0,0,0,.3);
+        }
+
+        .logo{
+            text-align:center;
+            font-size:55px;
+            margin-bottom:15px;
+        }
+
+        .heading{
+            text-align:center;
+        }
+
+        .heading h3{
+            color:var(--lime);
+            font-size:34px;
+            margin-bottom:8px;
+            font-family:'Playfair Display',serif;
+        }
+
+        .heading small{
+            color:rgba(255,255,255,.7);
+        }
+
+        .login-container{
+            margin-top:30px;
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+        }
+
+        .login-container input{
+            padding:15px;
+            border:none;
+            border-radius:14px;
+            outline:none;
+            background:rgba(255,255,255,.12);
+            color:white;
+        }
+
+        .login-container input::placeholder{
+            color:rgba(255,255,255,.6);
+        }
+
+        .login-btn{
+            padding:15px;
+            border:none;
+            border-radius:14px;
+            background:linear-gradient(135deg,var(--green2),var(--green));
+            color:white;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+        }
+
+        a{
+            color:var(--lime);
+            text-decoration:none;
+            font-size:14px;
+            text-align:center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <section>
+
+            <form action="{% url 'login' %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+                {% if messages %}
+                {% for message in messages %}
+                <p style="color:#ffb3b3;text-align:center;margin-bottom:10px;">{{ message }}</p>
+                {% endfor %}
+                {% endif %}
+
+                <div class="logo">🛒</div>
+
+                <div class="heading">
+
+                    <h3>Welcome Back</h3>
+                    <small>Login to FreshMart</small>
+
+                    <div class="login-container">
+
+                        <input type="text" name="username" placeholder="Username or Email" required>
+
+                        <input type="password" name="password" placeholder="Password" required>
+
+                        <button type="submit" class="login-btn">
+                            Login
+                        </button>
+
+                        <a href="{% url 'account' %}">
+                            Don’t have an account?
+                        </a>
+
+                        <a href="{% url 'forgotpassword' %}">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+    </main>
+
+</body>
+</html>

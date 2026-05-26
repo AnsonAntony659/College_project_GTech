@@ -1,0 +1,260 @@
+{% extends 'store/base_store.html' %}
+{% block title %}{{ product.title }} - Oak & Olive{% endblock %}
+
+{% block extra_css %}
+<style>
+.product-card{
+    background:#fff;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    padding:40px;
+}
+
+.product-image{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+.product-info h1{
+    color:#1a7a4a;
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.price{
+    font-size:2.5rem;
+    color:#25a362;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.product-meta{
+    background:#f8fbf8;
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:25px;
+}
+
+.meta-item{
+    margin-bottom:10px;
+    color:#555;
+}
+
+.meta-item strong{
+    color:#1a7a4a;
+}
+
+.description{
+    line-height:1.8;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.button-group{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.cart-btn{
+    padding:14px 30px;
+    background:linear-gradient(135deg,#25a362,#1a7a4a);
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.cart-btn:hover{
+    transform:translateY(-3px);
+}
+
+.wishlist-btn{
+    padding:14px 30px;
+    background:white;
+    color:#25a362;
+    border:2px solid #25a362;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.wishlist-btn:hover{
+    background:#25a362;
+    color:white;
+}
+
+.review-section{
+    padding:40px;
+    border-top:1px solid #eee;
+}
+
+.review-title{
+    color:#1a7a4a;
+    font-size:2rem;
+    margin-bottom:25px;
+}
+
+.review-card{
+    background:#f8fbf8;
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:15px;
+}
+
+.review-user{
+    font-weight:700;
+    color:#1a7a4a;
+    margin-bottom:8px;
+}
+
+.review-rating{
+    color:#f4b400;
+    margin-bottom:10px;
+}
+
+.review-text{
+    color:#666;
+    line-height:1.6;
+}
+
+.no-image{
+    height:500px;
+    background:#f8fbf8;
+    border-radius:25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:6rem;
+}
+
+@media(max-width:900px){
+
+    .product-grid{
+        grid-template-columns:1fr;
+        padding:25px;
+    }
+
+    .product-info h1{
+        font-size:2.2rem;
+    }
+
+    .product-image,
+    .no-image{
+        height:350px;
+    }
+
+    .review-section{
+        padding:25px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="product-card">
+
+    <div class="product-grid">
+
+        <div>
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.title }}" class="product-image">
+            {% else %}
+                <div class="no-image">🛒</div>
+            {% endif %}
+        </div>
+
+        <div class="product-info">
+
+            <h1>{{ product.title }}</h1>
+
+            <div class="price">
+                ₹{{ product.price }}
+            </div>
+
+            <div class="product-meta">
+
+                <div class="meta-item">
+                    <strong>Category:</strong>
+                    {{ product.get_category_display }}
+                </div>
+
+                <div class="meta-item">
+                    <strong>Stock Available:</strong>
+                    {{ product.stock }}
+                </div>
+
+            </div>
+
+            <div class="description">
+                {{ product.description|default:"Premium quality fresh product from Oak & Olive Supermarket. Carefully selected to ensure freshness, taste, and customer satisfaction." }}
+            </div>
+
+            <div class="button-group">
+
+                <a href="{% url 'add_to_cart' product.id %}" class="cart-btn">
+                    🛒 Add to Cart
+                </a>
+
+                {% if user.is_authenticated %}
+                    {% if in_wishlist %}
+                        <a href="{% url 'wishlist_remove' product.id %}" class="wishlist-btn">
+                            ❤️ Remove Wishlist
+                        </a>
+                    {% else %}
+                        <a href="{% url 'wishlist_add' product.id %}" class="wishlist-btn">
+                            🤍 Add Wishlist
+                        </a>
+                    {% endif %}
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% if reviews %}
+    <div class="review-section">
+
+        <h2 class="review-title">
+            ⭐ Customer Reviews
+        </h2>
+
+        {% for r in reviews %}
+        <div class="review-card">
+
+            <div class="review-user">
+                {{ r.user.username }}
+            </div>
+
+            <div class="review-rating">
+                {{ r.rating }} ★
+            </div>
+
+            <div class="review-text">
+                {{ r.review_text }}
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

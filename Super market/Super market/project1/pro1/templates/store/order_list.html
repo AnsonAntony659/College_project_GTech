@@ -1,0 +1,220 @@
+{% extends 'store/base_store.html' %}
+
+{% block title %}My Orders - OakOlive{% endblock %}
+
+{% block extra_css %}
+<style>
+.orders-card{
+    background:#fff;
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    border:1px solid rgba(26,122,74,0.08);
+}
+
+.orders-title{
+    text-align:center;
+    font-size:2.5rem;
+    color:#1a7a4a;
+    margin-bottom:10px;
+}
+
+.orders-subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.orders-table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+.orders-table th{
+    background:linear-gradient(135deg,#1a7a4a,#25a362);
+    color:#fff;
+    padding:18px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    font-size:14px;
+}
+
+.orders-table td{
+    padding:18px;
+    border-bottom:1px solid #e9ecef;
+}
+
+.orders-table tr:hover{
+    background:#f8fff9;
+}
+
+.order-id{
+    font-weight:700;
+    color:#1a7a4a;
+}
+
+.status{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:700;
+    background:#e8f5e9;
+    color:#1a7a4a;
+}
+
+.price{
+    font-weight:700;
+    color:#25a362;
+}
+
+.action-links{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.action-btn{
+    text-decoration:none;
+    background:#25a362;
+    color:white;
+    padding:8px 14px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.action-btn:hover{
+    background:#1a7a4a;
+    transform:translateY(-2px);
+}
+
+.review-btn{
+    background:#b5e541;
+    color:#121b10;
+}
+
+.review-btn:hover{
+    background:#a2d62f;
+}
+
+.empty-orders{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.empty-orders h2{
+    color:#1a7a4a;
+    margin-bottom:15px;
+}
+
+.shop-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 30px;
+    background:#25a362;
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:600;
+}
+
+.shop-btn:hover{
+    background:#1a7a4a;
+}
+
+@media(max-width:768px){
+    .orders-table{
+        display:block;
+        overflow-x:auto;
+    }
+
+    .orders-title{
+        font-size:2rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="orders-card">
+
+    <h1 class="orders-title">📦 My Orders</h1>
+    <p class="orders-subtitle">Track and manage all your Oak & Olive orders</p>
+
+    {% if orders %}
+
+    <table class="orders-table">
+        <tr>
+            <th>Order ID</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for order in orders %}
+        <tr>
+            <td>
+                <span class="order-id">
+                    #{{ order.id }}
+                </span>
+            </td>
+
+            <td>
+                <span class="status">
+                    {{ order.get_status_display }}
+                </span>
+            </td>
+
+            <td>
+                <span class="price">
+                    ₹{{ order.total_amount }}
+                </span>
+            </td>
+
+            <td>
+                {{ order.created_at|date:"d M Y H:i" }}
+            </td>
+
+            <td>
+                <div class="action-links">
+
+                    <a href="{% url 'order_track' order.id %}" class="action-btn">
+                        Track
+                    </a>
+
+                    <a href="{% url 'download_invoice' order.id %}" class="action-btn">
+                        Invoice
+                    </a>
+
+                    {% if order.status == 'delivered' %}
+                    <a href="{% url 'submit_review' order.id %}" class="action-btn review-btn">
+                        Review
+                    </a>
+                    {% endif %}
+
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+
+    <div class="empty-orders">
+        <h2>No Orders Yet</h2>
+        <p>You haven't placed any orders yet.</p>
+
+        <a href="{% url 'fruits' %}" class="shop-btn">
+            Start Shopping
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+{% endblock %}
